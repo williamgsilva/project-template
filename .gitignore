@@ -32,3 +32,11 @@ reports/
 .claude/settings.local.json
 
 # --- Específicos da linguagem: adicionados nas branches lang/* ---
+
+# --- Dados locais (bancos SQLite podem guardar dados pessoais) ---
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
