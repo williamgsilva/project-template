@@ -47,7 +47,7 @@ Espere conflitos em arquivos personalizados (`README.md`, `AGENTS.md`, `Makefile
 | Atualizar do template | Manter do projeto |
 | --------------------- | ----------------- |
 | `.github/workflows/*`, `.pre-commit-config.yaml`, `.github/dependabot.yml` (base) | `README.md`, `CHANGELOG.md`, `docs/architecture/*`, `docs/specs/*`, `docs/glossario.md` |
-| `docs/prompts/*`, `.claude/skills/*`, `.claude/hooks/*` | `AGENTS.md` (incorpore regras novas manualmente) |
+| `docs/prompts/*`, `docs/conhecimento/*`, `.claude/skills/*`, `.claude/hooks/*` | `AGENTS.md` (incorpore regras novas manualmente) |
 | `docs/standards/*` (se o projeto não personalizou) | `Makefile` e `.claude/settings.json` (compare e incorpore) |
 
 ## Alternativa: Copier
