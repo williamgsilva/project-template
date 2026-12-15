@@ -5,6 +5,8 @@ argument-hint: "<tarefa> [--max N (padrão 10, teto 25)]"
 disable-model-invocation: true
 ---
 
+> Em correção de bug, valem as 3 tentativas do `/depurar`, não o limite de iterações do loop.
+
 Pedido: $ARGUMENTS
 
 Leia e siga `docs/prompts/10-loop-autonomo.md`. Resumo das regras obrigatórias:

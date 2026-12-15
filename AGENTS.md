@@ -59,8 +59,11 @@ completo fica para o fim.
   antes de instalar ou copiar; nada de fora entra sem o meu ok.
 - Planos e objetivos do usuário ficam em `docs/planos/` (`docs/prompts/12-briefing.md`): leia o
   plano relevante antes de opinar sobre ele; separe fato de premissa.
-- Bug ou teste falhando: causa raiz antes da correção (`docs/prompts/14-depurar.md`).
-- Skills, prompts e plugins: `docs/prompts/README.md`.
+- Bug ou teste falhando: causa raiz antes da correção (`docs/prompts/14-depurar.md`); o teste novo
+  precisa falhar sem a correção.
+- Skills, prompts e plugins: `docs/prompts/README.md` (inclui qual skill usar em cada situação).
+- Tela nova ou alterada segue `docs/standards/interface.md` (só projetos com tela).
+- Base de conhecimento opcional: `docs/conhecimento/README.md`. Abra só o arquivo do assunto da tarefa.
 
 ## Regras de código
 

@@ -10,7 +10,11 @@
 
 ## Regras
 
-- Toda mudança de comportamento vem com teste. Todo bug corrigido ganha um teste que o reproduz.
+- Toda mudança de comportamento vem com teste. Todo bug corrigido ganha um teste que o reproduz:
+  ele precisa **falhar sem a correção**. Confira revertendo a correção antes de commitar.
+- **Permissões:** um teste percorre todas as rotas registradas. Rota nova sem papel declarado na
+  tabela do teste reprova, para nenhuma nascer aberta por esquecimento.
+- **Disputa:** regra que depende de "só um consegue" é testada com chamadas simultâneas no banco real.
 - Teste **comportamento**, não implementação (não testar métodos privados).
 - Nome descreve o cenário: `should_reject_order_when_stock_is_insufficient`
   / `rejeita pedido quando estoque é insuficiente`.

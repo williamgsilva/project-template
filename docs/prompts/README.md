@@ -17,7 +17,11 @@ qualquer assistente (Claude Code, Copilot Chat, Cursor…). Melhore-os conforme 
 | [10-loop-autonomo.md](10-loop-autonomo.md) | Automação | Loop autônomo com limites rígidos de iterações e escopo |
 | [11-avaliar-externo.md](11-avaliar-externo.md) | Segurança | Avaliar repositório, skill, plugin ou MCP de terceiros antes de adotar |
 | [12-briefing.md](12-briefing.md) | Comunicação | Transformar seus planos em documento de trabalho em `docs/planos/` |
+| [13-auditar-interface.md](13-auditar-interface.md) | Auditoria | Auditar telas inteiras com o sistema rodando (só projetos com tela) |
 | [14-depurar.md](14-depurar.md) | Correção | Bug ou teste falhando: reproduzir, hipóteses, causa raiz e teste antes da correção |
+| [15-modelar-ameacas.md](15-modelar-ameacas.md) | Segurança | Levantar ameaças e proteções antes de codar algo sensível |
+| [16-triar-vulnerabilidades.md](16-triar-vulnerabilidades.md) | Segurança | Decidir o que fazer com um alerta de dependência |
+| [17-melhorar-testes.md](17-melhorar-testes.md) | Qualidade | Achar o que os testes não pegariam e provar os testes novos |
 
 Fluxo sugerido por tarefa:
 
@@ -42,6 +46,10 @@ Cada skill apenas aponta para o prompt correspondente, que continua sendo a font
 | `/avaliar-externo <url> [uso]` | 11-avaliar-externo | Somente leitura; veredito antes de instalar qualquer coisa de fora |
 | `/briefing <tema> [despejo]` | 12-briefing | Perguntas numeradas; grava em `docs/planos/` após seu ok |
 | `/depurar <problema>` | 14-depurar | Reproduz, testa hipóteses, para após 3 tentativas |
+| `/auditar-interface [telas]` | 13-auditar-interface | Só relatório, em `docs/auditoria/` |
+| `/modelar-ameacas <feature>` | 15-modelar-ameacas | Antes do código; chamada também por `/spec` e `/planejar` |
+| `/triar-vulnerabilidades <alerta>` | 16-triar-vulnerabilidades | Alcance e exploração real antes de corrigir |
+| `/melhorar-testes <alvo>` | 17-melhorar-testes | Teste novo precisa falhar com o código errado |
 
 ### Skills de terceiros
 
@@ -124,6 +132,24 @@ Ordenado do maior para o menor ganho:
 | `/config` → Output style *Learning* / *Explanatory* | Modo de aprendizado (ver 08-estudo.md) |
 | Skill `skill-creator` | Cria skills próprias do projeto em `.claude/skills/` |
 
+## Qual skill usar em cada situação (sem conflito)
+
+Algumas skills se parecem. Cada uma tem um escopo, e em conflito **o `AGENTS.md` vence**.
+
+| Situação | Use | Não use |
+| -------- | --- | ------- |
+| Vou construir algo sensível | `/modelar-ameacas` (o `/spec` e o `/planejar` já a seguem) | `security-audit` |
+| Revisar a branch antes do PR | `/revisar tudo` | `security-audit`, `/auditar-interface` |
+| Segunda opinião em mudança arriscada | `/code-review` ou `/security-review` (nativos) | — |
+| Auditar a segurança do repositório inteiro | `security-audit`, só quando alguém pedir. Sem subagentes, salvo pedido explícito | `/revisar` |
+| Auditar telas inteiras | `/auditar-interface` | `/revisar` (olha só o que mudou) |
+| Bug ou teste falhando | `/depurar`. O limite de 3 tentativas vale também dentro do `/loop-seguro` | `/loop-seguro` sozinho |
+| Sem bug, mas com dúvida sobre os testes | `/melhorar-testes` | `/depurar` |
+| Alerta de CVE em dependência | `/triar-vulnerabilidades` | `security-audit` |
+| Adotar algo de terceiros | `/avaliar-externo` | instalar direto |
+
+Skill nova só entra se nenhuma linha acima já cobrir o caso.
+
 ## Qual review usar?
 
 | Situação | Use |
@@ -161,6 +187,8 @@ Plugin pode trazer hooks e scripts que **executam código**: mesmo os oficiais p
 > instrução em prompt é orientação, não garantia.
 
 ## Fontes para estudar prompts e skills
+
+Repositórios já avaliados, com veredito: [docs/conhecimento/](../conhecimento/README.md).
 
 - Oficiais (preferir): [anthropics/skills](https://github.com/anthropics/skills),
   [documentação do Claude Code](https://docs.claude.com/en/docs/claude-code/overview),
