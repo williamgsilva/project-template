@@ -58,12 +58,12 @@ estes arquivos: para atualizar, avalie o diff entre os SHAs e copie a pasta inte
 
 | Skill | Origem (SHA) | Licença | Avaliada em | Para quê |
 | ----- | ------------ | ------- | ----------- | -------- |
-| `discernment-nudge` | [anthropics/skills@1780c5e](https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/discernment-nudge) | Apache-2.0 | 2026-11-14 | Depois de recomendações, planos e estimativas, fecha com 2–3 perguntas para checar fatos e premissas (no máximo uma vez por conversa). Só texto, sem scripts |
 | `security-audit` | [cloudflare/security-audit-skill@c1c8a8c](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit) | MIT | 2026-11-18 | Guia e auditoria de segurança com verificação independente de cada achado; tem guia de IA/LLM (injeção de prompt, ferramentas). Validadores `.cjs` só usam `fs`. O AGENTS.md vence: auditoria completa e subagentes só quando você pedir |
 
 Avaliadas e **não** adotadas: `doc-coauthoring` (sem arquivo de licença; usa subagentes e se
 sobrepõe a `/spec` e `/briefing` — a parte útil, perguntas numeradas com resposta curta, foi
-incorporada ao 12-briefing).
+incorporada ao 12-briefing); `discernment-nudge` (adotada em 2026-11-14 e removida em 2026-12-15:
+fecha respostas com perguntas, o que conflita com respostas curtas, e ocupa contexto em toda sessão).
 
 ### Proteções determinísticas (`.claude/`)
 
