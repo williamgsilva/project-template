@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/williamgsilva/project-template/compare/v0.1.0...v0.2.0) (2026-12-16)
+
+
+### Features
+
+* skills de segurança e qualidade, e base de conhecimento ([#13](https://github.com/williamgsilva/project-template/issues/13)) ([12d2fed](https://github.com/williamgsilva/project-template/commit/12d2fed55c14e814683f477b9f28db2cffdb15fc))
+
 ## 0.1.0 (2026-10-06)
 
 
