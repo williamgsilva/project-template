@@ -12,5 +12,7 @@ Regras desta skill:
 
 - Somente leitura: não edite, não crie arquivos, não rode formatter ou migração.
 - Siga `AGENTS.md` e `docs/standards/`.
+- Tarefa sensível (login, dados pessoais, pagamento, integração, rota pública): a seção Riscos segue
+  `docs/prompts/15-modelar-ameacas.md`.
 - Se a tarefa for grande (várias features ou mais de um módulo), recomende usar `/spec`.
 - Termine com o plano no formato do prompt e aguarde aprovação antes de qualquer alteração.
